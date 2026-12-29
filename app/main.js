@@ -154,7 +154,8 @@
         var s = App.screens[id]; return '<a href="#/' + id + '" data-nav="' + id + '">' + I(s.icon) + '<span>' + s.nav + '</span></a>';
       }).join('') + '</div>';
     });
-    var tabs = ['today', 'focus', 'academic', 'health'].filter(function (id) { return App.visible().indexOf(id) >= 0; });
+    
+    var tabs = ['focus', 'academic', 'reflections', 'respect'].filter(function (id) { return App.visible().indexOf(id) >= 0; });
     var tabbar = tabs.map(function (id) { var s = App.screens[id]; return '<a href="#/' + id + '" data-nav="' + id + '">' + I(s.icon) + '<span>' + (s.tab || s.nav) + '</span></a>'; }).join('') +
       '<button data-act="more">' + I('sliders') + '<span>More</span></button>';
     var ys = P.year;
