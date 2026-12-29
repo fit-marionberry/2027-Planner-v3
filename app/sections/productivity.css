@@ -1,0 +1,34 @@
+/* Compact notebook controls for the additional personal pages. */
+.px-card .px-fields,.px-field{display:flex;flex-direction:column;gap:8px}
+.px-card .px-fields{gap:13px}.px-field{font-size:.86rem;font-weight:600;min-width:0;margin:8px 0}
+.px-field input,.px-field select,.px-field textarea{width:100%;min-width:0;border:1px solid var(--line,#d9bec2);border-radius:8px;background:var(--card,#fffaf6);color:var(--ink);padding:10px 12px;font:inherit;font-weight:400}
+.px-field textarea{resize:vertical}.px-card .px-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.px-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 18px}
+.px-metrics div{background:var(--t-pink,#fae8ed);border-radius:10px;padding:12px 7px;text-align:center;min-width:0}
+.px-metrics b{display:block;font:500 1.8rem var(--font-display,serif);font-variant-numeric:tabular-nums}
+.px-metrics span{font-size:.73rem;display:block;line-height:1.3}
+.px-entry{padding:15px 0;border-bottom:1px solid var(--line,#dfc9ca);overflow-wrap:anywhere}.px-entry:last-child{border-bottom:0}
+.px-entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.px-tag{font-size:.72rem;background:var(--t-lilac,#f1e6ef);border-radius:20px;padding:4px 9px;white-space:nowrap}
+.px-entry .small{margin:5px 0}.px-note{white-space:pre-wrap;line-height:1.5;margin:8px 0}.px-intro{margin-bottom:14px;line-height:1.5}
+.px-clock{font:500 clamp(3.5rem,8vw,6rem)/1.1 var(--font-display,serif);text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.045em;margin:18px 0;color:var(--ink)}
+.px-focus-label{text-align:center;color:var(--ink-2);margin-bottom:12px}.px-link{text-decoration:none;display:inline-flex;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.px-music{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.px-card .btn{height:auto;min-height:36px}
+.px-card .empty{padding:12px 0}.lb-highlight{white-space:pre-wrap;border-left:3px solid var(--a-pink,#cc7a93);padding-left:12px;margin:10px 0}
+
+/* Session categories and timer modes */
+.px-mode-switch{display:flex;gap:6px;border:1px solid #ffb3c6;border-radius:12px;padding:4px;background:#ffe5ec}
+.px-mode-switch .btn{flex:1;justify-content:center;padding:8px 10px;border-radius:8px}
+.px-mode-switch .btn[aria-pressed="true"]{background:#ffb3c6;color:#581c32;font-weight:700}
+.px-mode-switch .btn[aria-pressed="false"]{color:#772f48;padding-left:10px}
+.px-mode-label{text-align:center;color:var(--ink-2);font-size:14px;font-weight:600;margin:0}
+.px-category{display:inline-block;border-radius:999px;font-size:.78rem;font-weight:600;line-height:1.4;padding:4px 10px}
+.px-category-study{background:#ffc2d1;color:#811c44}
+.px-category-career{background:#e8e0ff;color:#4c3682}
+.px-category-personal{background:#d9f3e7;color:#225c46}
+.px-session{border-left:3px solid #ff8fab;padding-left:12px;margin:8px 0}
+.px-session-career{border-left-color:#a99ae2}
+.px-session-personal{border-left-color:#7cbc9e}
+.px-session .px-tag{background:#ffe5ec;color:#7a2945}
+.px-session-career .px-tag{background:#e8e0ff;color:#4c3682}
+.px-session-personal .px-tag{background:#d9f3e7;color:#225c46}
+.px-clock{font-size:clamp(2.7rem,6vw,5rem)}
