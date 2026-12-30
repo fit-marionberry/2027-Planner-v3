@@ -20,11 +20,51 @@
   var remove = function(key,k){var r=list(key),i=r.findIndex(function(x){return x.id===k;});if(i>=0 && confirm('Delete this entry?')){r.splice(i,1);save();}};
   var fields = function(content,action,label,extra){return '<div class="px-fields">'+content+btn(action,label||'Save',extra,'btn-on')+'</div>';};
   var empty = function(s){return A.empty(s);};
-  var studyCategories = ['A1','A2','A3','A4','Study - Others'];
-  var categories = studyCategories.concat(['Career','Personal development']);
-  function categoryName(value) { return categories.includes(value) ? value : 'Study - Others'; }
-  function categoryClass(value) { return categoryName(value)==='Career'?'career':categoryName(value)==='Personal development'?'personal':'study'; }
-  function categoryTag(value) { return '<span class="px-category px-category-'+categoryClass(value)+'">'+esc(categoryName(value))+'</span>'; }
+  var studyCategories = ['A1','A2','A3','A4'];
+var categories = studyCategories.concat(['Career','Tidy Up']);
+
+function allCategories() {
+  return categories.concat(C.store.arr('px_focus_tags'));
+}
+
+function categoryName(value) {
+  return value || 'A1';
+}
+
+function categoryClass(value) {
+  return value === 'Career' ? 'career'
+    : value === 'Tidy Up' ? 'personal'
+    : 'study';
+}
+
+function categoryField(key, value) {
+  var options = allCategories();
+  if (value && !options.includes(value)) options.push(value);
+  return select(key, 'Category', options, value)
+    + btn('pxAddTag', '+ Add new tag', 'data-field="' + key + '"');
+}
+
+A.act.pxAddTag = function(e) {
+  var name = prompt('Enter your new tag:');
+  if (!name || !name.trim()) return;
+  name = name.trim();
+
+  var existing = allCategories().find(function(x) {
+    return x.toLowerCase() === name.toLowerCase();
+  });
+
+  if (existing) name = existing;
+  else {
+    C.store.arr('px_focus_tags').push(name);
+    A.save();
+  }
+
+  var field = el(e.getAttribute('data-field'));
+  if (![...field.options].some(o => o.value === name)) {
+    field.add(new Option(name, name));
+  }
+  field.value = name;
+};
   var statuses = ['To do','In progress','Done','Archived'];
   var appStatuses = ['Interested','Applied','Assessment','Interview','Offer','Rejected','Withdrawn'];
 
