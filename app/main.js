@@ -129,7 +129,7 @@
   App.current = function () {
     var h = (location.hash || '').replace(/^#\/?/, '');
     h = ({gratitude:'reflections',brain:'reflections',goals:'respect',year:'today',wheel:'today'})[h] || h;
-    return App.screens[h] && App.visible().indexOf(h) >= 0 ? h : 'today';
+    return App.screens[h] && App.visible().indexOf(h) >= 0 ? h : 'respect';
   };
   App.render = function () {
     var id = App.current(), sc = App.screens[id], main = document.getElementById('main');
