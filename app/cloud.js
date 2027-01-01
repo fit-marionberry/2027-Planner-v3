@@ -11,7 +11,7 @@ const equal=(a,b)=>{if(a===b)return true;if(Array.isArray(a)&&Array.isArray(b))r
 function merge(base,local,remote,path='',conflicts=[]){
  if(equal(local,remote))return clone(local);
  if(equal(local,base))return clone(remote);
- if(equal(remote,base))return clone(local);
+ if(equal(remote,base))return clone(local);   if(path==='state.px_focus.logs' &&    (base===undefined||Array.isArray(base)) &&    Array.isArray(local) && Array.isArray(remote)){    const valid=xs=>xs.every(x=>obj(x)&&     typeof x.id==='string'&&x.id.length>0)     &&new Set(xs.map(x=>x.id)).size===xs.length;    if([base||[],local,remote].every(valid)){     const b=new Map((base||[]).map(x=>[x.id,x]));     const l=new Map(local.map(x=>[x.id,x]));     const r=new Map(remote.map(x=>[x.id,x]));     const out=[];      for(const id of new Set([...l.keys(),...r.keys(),...b.keys()])){       const v=merge(b.get(id),l.get(id),r.get(id),         path+'.'+id,conflicts);       if(v!==undefined)out.push(v);     }     return out;   }  }
  if(obj(base)&&obj(local)&&obj(remote)||base===undefined&&obj(local)&&obj(remote)){
   const out=Object.create(null);for(const k of new Set([...Object.keys(base||{}),...Object.keys(local),...Object.keys(remote)])){
    const v=merge(base&&base[k],local[k],remote[k],path?path+'.'+k:k,conflicts);if(v!==undefined)out[k]=v;
