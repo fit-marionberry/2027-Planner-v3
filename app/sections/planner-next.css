@@ -19,6 +19,6 @@
 .rx-respect{max-width:1100px;margin:auto}.rx-love{display:grid;gap:8px}.rx-love textarea{min-height:48px}
 .rx-workout-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .wo-no,.chip.wo-no,.chip.wo-no.on{background:#d9a3a0!important;color:#402d2e!important;border-color:#d9a3a0!important;border-radius:8px;padding:5px 9px}
-@media(max-width:820px){#app .main{padding-top:54px}.sidebar-toggle{top:10px;left:10px}.rx-image-grid{grid-template-columns:1fr}.rx-note-grid{grid-template-columns:1fr}.rx-placeholder,.rx-image-slot img{height:160px}.rx-bank-row{flex-wrap:wrap}}
+@media(max-width:820px){#app .main{padding-top:54px}.sidebar-toggle{top:10px;left:10px}.rx-image-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rx-note-grid{grid-template-columns:1fr}.rx-placeholder,.rx-image-slot img{height:160px}.rx-bank-row{flex-wrap:wrap}}
 [data-theme="blush"] .nav .focus-nav,[data-theme="blush"] .sheet-nav .focus-nav{font-size:1.25rem;font-weight:750;padding:16px 14px;border-radius:11px;background:#ffb3c6;color:#67233b}
 [data-theme="blush"] .nav .focus-nav.on,[data-theme="blush"] .sheet-nav .focus-nav.on{background:#fb6f92;color:#45202d}
