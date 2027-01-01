@@ -302,7 +302,8 @@ A.act.pxAddTag=function(e){
       (brain?select('pn-status','Status',statuses,x.status||'To do'):'')+area('pn-body',brain?'What is on your mind?':'What did you learn or practise?',x.body),
       brain?'pxBrainSave':'pxGrowthSave','Save',x.id?attr(x):''));
   }
-  function noteSave(key,e){var x=find(key,e.getAttribute('data-id'))||{id:id(),date:C.todayIso()};if(!val('pn-title')&&!val('pn-body')){el('pn-body').focus();return;}x.title=val('pn-title');x.category=val('pn-cat');x.body=val('pn-body');if(key==='brain')x.status=val('pn-status');if(!find(key,x.id))list(key).unshift(x);close();}
+  function noteSave(key,e){var x=find(key,e.getAttribute('data-id'))||{id:id(),date:C.todayIso()};if(!val('pn-body')){el('pn-body').focus();return;}x.title='';
+x.category='';x.body=val('pn-body');if(key==='brain')x.status=val('pn-status');if(!find(key,x.id))list(key).unshift(x);close();}
   ['brain','growth'].forEach(function(key){var cap=key==='brain'?'Brain':'Growth';A.act['px'+cap+'Edit']=function(e){noteEdit(key,find(key,e.getAttribute('data-id')));};A.act['px'+cap+'Save']=function(e){noteSave(key,e);};A.act['px'+cap+'Delete']=function(e){remove(key,e.getAttribute('data-id'));};});
   A.act.pxBrainDone=function(e){var x=find('brain',e.getAttribute('data-id'));if(x){x.status=x.status==='Done'?'To do':'Done';save();}};
   A.act.pxBrainTask=function(e){var x=find('brain',e.getAttribute('data-id'));if(x){x.category='Task';x.status='To do';save();}};
