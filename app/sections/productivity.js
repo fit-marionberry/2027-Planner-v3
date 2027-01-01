@@ -239,7 +239,7 @@ A.act.pxAddTag=function(e){
       input('pm-date','Date',x.date||C.todayIso(),'date')+
       input('pm-time','Time (optional)',timeValue(x.time),'time')+
       input('pm-min','Minutes',x.minutes,'number')+
-      select('pm-cat','Category',categories,key?categoryName(x.category):categories[0])+
+      categoryField('pm-cat',key?categoryName(x.category):categories[0])+
       input('pm-task','What did you work on?',x.task),
       'pxFocusManualSave',key?'Save changes':'Log session',key?attr(x):''));
   };
@@ -264,7 +264,7 @@ A.act.pxAddTag=function(e){
       btn('pxFocusMode','Stopwatch','data-mode="stopwatch" aria-pressed="'+stopwatch+'"',stopwatch?'btn-on':'btn-quiet')+'</div>';
     var timer=modeButtons+'<div class="px-clock" id="px-clock" role="timer">'+clock(secs(s))+'</div>'+
       (isActive?'<p class="px-focus-label">'+categoryTag(s.category)+(s.task?' · '+esc(s.task):'')+'</p>':
-      '<div class="px-fields">'+(stopwatch?'':input('pf-min','Session minutes',s.duration,'number'))+select('pf-cat','Category',categories,categoryName(s.category))+input('pf-task','Task (optional)',s.task)+'</div>')+
+      '<div class="px-fields">'+(stopwatch?'':input('pf-min','Session minutes',s.duration,'number'))+categoryField('pf-cat',categoryName(s.category))+input('pf-task','Task (optional)',s.task)+'</div>')+
       '<div class="px-actions">'+(isRunning?btn('pxFocusPause','Pause','','btn-on'):btn('pxFocusStart',isActive?'Resume':'Start '+(stopwatch?'stopwatch':'focus'),'','btn-on'))+
       (isActive?btn('pxFocusFinish','Finish & log')+btn('pxFocusReset','Reset','','btn-quiet'):'')+'</div>';
     var music=(P.mod.focus.links||[]).concat(list('music')).map(function(x){return '<div class="px-music">'+link(x.url,x.name)+(x.id?btn('pxMusicRemove','Remove',attr(x),'btn-quiet'):'')+'</div>';}).join('');
