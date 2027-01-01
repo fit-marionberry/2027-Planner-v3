@@ -13,7 +13,7 @@
     return {
       weekly: +p.weekly || +H.weekly_minutes || 150, sleep: +p.sleep || +H.sleep_goal || 8, steps: +p.steps || +H.steps_goal || 8000,
       cycle: 'cycle' in p ? !!p.cycle : !!H.cycle,
-workouts: ['Run', 'Strength', 'Calf raises', 'No exercise']
+workouts: ['Run', 'Strength', 'Calf Raises', 'No exercise']
     };
   }
   function day(d) { return A.day(C.iso(d)) || {}; }
@@ -57,7 +57,7 @@ workouts: ['Run', 'Strength', 'Calf raises', 'No exercise']
     if (tab === 'workout') {
       body = '<p class="mini-h">' + (A.blush() ? 'what did you do?' : 'What did you do?') + '</p><div class="hl-chips" role="radiogroup">' + p.workouts.map(function (w) { return '<button class="chip' + (w === woType ? ' on' : '') + (w==='No exercise'?' wo-no':'') + '" role="radio" aria-checked="' + (w === woType) + '" data-act="hlType" data-v="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') +
         '<button class="chip chip-add" data-act="hlTypeAdd" aria-label="Add a workout type">' + I('plus') + 'Other</button></div>' +
-        detailFields() + (woType==='No exercise'?'':woType==='Calf raises'?'<label class="px-field">Minutes (optional)<input id="hl-calf-min" type="number" min="0" max="600"></label>': '<p class="mini-h">' + (A.blush() ? 'for how long?' : 'For how long?') + '</p><div class="hl-step"><button class="icon-btn" data-act="hlMin" data-v="-5" aria-label="5 minutes less">' + I('minus') + '</button><b id="hl-min">' + woMin + '</b><span>min</span><button class="icon-btn" data-act="hlMin" data-v="5" aria-label="5 minutes more">' + I('plus') + '</button>' +
+        detailFields() + (woType==='No exercise'?'':woType==='Calf Raises'?'<label class="px-field">Minutes (optional)<input id="hl-calf-min" type="number" min="0" max="600"></label>': '<p class="mini-h">' + (A.blush() ? 'for how long?' : 'For how long?') + '</p><div class="hl-step"><button class="icon-btn" data-act="hlMin" data-v="-5" aria-label="5 minutes less">' + I('minus') + '</button><b id="hl-min">' + woMin + '</b><span>min</span><button class="icon-btn" data-act="hlMin" data-v="5" aria-label="5 minutes more">' + I('plus') + '</button>' +
         '<span class="hl-quick">' + [15, 30, 45, 60].map(function (m) { return '<button class="chip sm" data-act="hlMinSet" data-v="' + m + '">' + m + '</button>'; }).join('') + '</span></div>') +
         '<button class="btn btn-on hl-go" data-act="hlLog">' + I('plus') + (A.blush() ? 'log it' : 'Log ' + esc(woType).toLowerCase()) + '</button>';
     } else if (tab === 'sleep') {
