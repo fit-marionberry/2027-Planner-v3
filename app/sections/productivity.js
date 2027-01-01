@@ -37,6 +37,10 @@ function categoryClass(value) {
     : 'study';
 }
 
+function categoryTag(value) {
+  return '<span class="px-category px-category-'+categoryClass(value)+'">'+esc(categoryName(value))+'</span>';
+}
+  
 function categoryField(key, value) {
   var options = allCategories();
   if (value && !options.includes(value)) options.push(value);
