@@ -83,3 +83,8 @@
   background: #9bdbbd;
   border-color: #7cbc9e;
 }
+button[data-act="pxBrainSave"]:active {
+  background: #fb6f92 !important;
+  border-color: #fb6f92 !important;
+  color: white !important;
+}
