@@ -177,6 +177,27 @@ A.act.pxAddTag=function(e){
     var sum=function(a){return Math.round(a.reduce(function(n,x){return n+(Number(x.minutes)||0);},0)*10)/10;};
     return '<div class="px-metrics"><div><b>'+sum(logs.filter(function(x){return x.date===today;}))+'</b><span>Today · min</span></div><div><b>'+sum(logs.filter(function(x){return x.date>=w&&x.date<=today;}))+'</b><span>This week · min</span></div><div><b>'+logs.length+'</b><span>Sessions</span></div></div>';
   }
+   function focusCategoryButtons(value) {
+    var selected = categoryName(value);
+    return '<div class="px-field">'+
+      '<span>Category</span>'+
+      '<input type="hidden" id="pf-cat" value="'+esc(selected)+'">'+
+      '<div class="px-focus-categories" role="group" aria-label="Category">'+
+      categories.map(function(c){
+        return '<button type="button" class="btn px-focus-category px-category-'+categoryClass(c)+'"'+
+          ' data-act="pxFocusCategory" data-category="'+esc(c)+'"'+
+          ' aria-pressed="'+(c===selected)+'">'+esc(c)+'</button>';
+      }).join('')+'</div></div>';
+  }
+
+  A.act.pxFocusCategory=function(e) {
+    var field=el('pf-cat');
+    if(!field || active(focus()))return;
+    field.value=categoryName(e.getAttribute('data-category'));
+    e.parentElement.querySelectorAll('[data-category]').forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-category')===field.value));
+    });
+  };
   function readTimerFields(s) {
     s.category=categoryName(val('pf-cat')); s.task=val('pf-task');
     if(el('pf-min')){
