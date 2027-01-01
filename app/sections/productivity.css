@@ -32,3 +32,54 @@
 .px-session-career .px-tag{background:#e8e0ff;color:#4c3682}
 .px-session-personal .px-tag{background:#d9f3e7;color:#225c46}
 .px-clock{font-size:clamp(2.7rem,6vw,5rem)}
+/* Focus timer category buttons */
+.px-focus-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.px-focus-categories .px-focus-category {
+  justify-content: center;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 10px 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.px-focus-category:nth-child(n+5) {
+  grid-column: 1 / -1;
+}
+
+.px-focus-categories .px-category-study {
+  background: #ffe5ec;
+  color: #811c44;
+}
+
+.px-focus-categories .px-category-study[aria-pressed="true"] {
+  background: #ff8fab;
+  border-color: #fb6f92;
+}
+
+.px-focus-categories .px-category-career {
+  background: #e8e0ff;
+  color: #4c3682;
+}
+
+.px-focus-categories .px-category-career[aria-pressed="true"] {
+  background: #bca9ef;
+  border-color: #947bd5;
+}
+
+.px-focus-categories .px-category-personal {
+  background: #d9f3e7;
+  color: #225c46;
+}
+
+.px-focus-categories .px-category-personal[aria-pressed="true"] {
+  background: #9bdbbd;
+  border-color: #7cbc9e;
+}
