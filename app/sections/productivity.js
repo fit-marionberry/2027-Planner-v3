@@ -41,33 +41,64 @@ function categoryTag(value) {
   return '<span class="px-category px-category-'+categoryClass(value)+'">'+esc(categoryName(value))+'</span>';
 }
   
-function categoryField(key, value) {
-  var options = allCategories();
-  if (value && !options.includes(value)) options.push(value);
-  return select(key, 'Category', options, value)
-    + btn('pxAddTag', '+ Add new tag', 'data-field="' + key + '"');
+function categoryButton(key, name, selected) {
+  return btn('pxChooseTag', name,
+    'data-field="'+esc(key)+'" data-name="'+esc(name)+'" aria-pressed="'+(name===selected)+'"',
+    name===selected?'btn-on':'btn-soft');
 }
 
-A.act.pxAddTag = function(e) {
-  var name = prompt('Enter your new tag:');
-  if (!name || !name.trim()) return;
-  name = name.trim();
+function categoryField(key, value) {
+  value=categoryName(value);
+  var options=Array.from(new Set(allCategories().concat([value])));
 
-  var existing = allCategories().find(function(x) {
-    return x.toLowerCase() === name.toLowerCase();
+  return '<div class="px-field">Category<input type="hidden" id="'+key+'" value="'+esc(value)+'">'
+    +'<div style="display:flex;flex-wrap:wrap;gap:8px">'
+    +options.map(function(name){
+      return categoryButton(key,name,value);
+    }).join('')
+    +btn('pxAddTag','+ Add new tag','data-field="'+key+'"')
+    +'</div></div>';
+}
+
+function chooseTag(key, name) {
+  var field=el(key);
+  field.value=name;
+
+  field.parentElement.querySelectorAll('[data-act="pxChooseTag"]').forEach(function(b){
+    var selected=b.dataset.name===name;
+    b.classList.toggle('btn-on',selected);
+    b.classList.toggle('btn-soft',!selected);
+    b.setAttribute('aria-pressed',String(selected));
+  });
+}
+
+A.act.pxChooseTag=function(e){
+  chooseTag(e.dataset.field,e.dataset.name);
+};
+
+A.act.pxAddTag=function(e){
+  var name=prompt('Enter your new tag:');
+  if(!name||!name.trim())return;
+  name=name.trim();
+
+  var existing=allCategories().find(function(x){
+    return x.toLowerCase()===name.toLowerCase();
   });
 
-  if (existing) name = existing;
-  else {
+  if(existing)name=existing;
+  else{
     C.store.arr('px_focus_tags').push(name);
     A.save();
   }
 
-  var field = el(e.getAttribute('data-field'));
-  if (![...field.options].some(o => o.value === name)) {
-    field.add(new Option(name, name));
-  }
-  field.value = name;
+  var field=el(e.dataset.field);
+  var buttons=Array.from(field.parentElement.querySelectorAll('[data-act="pxChooseTag"]'));
+
+  if(!buttons.some(function(b){
+    return b.dataset.name===name;
+  }))e.insertAdjacentHTML('beforebegin',categoryButton(e.dataset.field,name,name));
+
+  chooseTag(e.dataset.field,name);
 };
   var statuses = ['To do','In progress','Done','Archived'];
   var appStatuses = ['Interested','Applied','Assessment','Interview','Offer','Rejected','Withdrawn'];
