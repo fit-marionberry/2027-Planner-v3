@@ -12,7 +12,8 @@
     var H = A.P.mod.health || {}, p = C.store.obj('hlth_prefs');
     return {
       weekly: +p.weekly || +H.weekly_minutes || 150, sleep: +p.sleep || +H.sleep_goal || 8, steps: +p.steps || +H.steps_goal || 8000,
-      cycle: 'cycle' in p ? !!p.cycle : !!H.cycle, workouts: Array.from(new Set((p.workouts && p.workouts.length ? p.workouts : (H.workouts && H.workouts.length ? H.workouts : ['Run', 'Strength'])).filter(function(w){return !/^(walk|yoga)$/i.test(w);}).concat(['Strength','Physio','Calf raises','No exercise'])))
+      cycle: 'cycle' in p ? !!p.cycle : !!H.cycle,
+workouts: ['Run', 'Strength', 'Calf raises', 'No exercise']
     };
   }
   function day(d) { return A.day(C.iso(d)) || {}; }
@@ -175,12 +176,32 @@
   A.act.hlTab = function (el) { tab = el.getAttribute('data-v'); rerender(['log']); refocus('.hl-tabs [data-v="' + tab + '"]'); };
   A.act.hlWhen = function (el) { woDay = +el.getAttribute('data-v'); rerender(['log']); refocus('.hl-when [data-v="' + woDay + '"]'); };
   A.act.hlType = function (el) { woType = el.getAttribute('data-v'); rerender(['log']); refocus('.hl-chips [data-v="' + CSS.escape(woType) + '"]'); };
-  A.act.hlTypeAdd = function () {
-    A.modal('<h2 class="ct">' + T('A new workout') + '</h2><p class="muted">Dancing, climbing, pilates, gardening: anything that moves you.</p><input id="hl-new" maxlength="24" placeholder="Name" data-enter="hlTypeSave"><button class="btn btn-on" data-act="hlTypeSave">Add</button>');
+    A.act.hlTypeAdd = function () {
+    A.modal(
+      '<h2 class="ct">New workout</h2>' +
+      '<input id="hl-new" placeholder="Workout name">' +
+      '<label>Minutes</label>' +
+      '<input id="hl-new-min" type="number" min="5" max="600" step="5" value="30">' +
+      '<button class="btn btn-on" data-act="hlTypeSave">Log workout</button>'
+    );
   };
+
   A.act.hlTypeSave = function () {
-    var v = (document.getElementById('hl-new').value || '').trim(); if (!v) return; if(/^(walk|yoga)$/i.test(v)){A.toast('Choose another workout type.');return;}
-    var p = C.store.obj('hlth_prefs'), list = prefs().workouts.slice(); if (list.indexOf(v) < 0) list.push(v); p.workouts = list; woType = v; A.save(); A.act.closeModal();
+    var v = document.getElementById('hl-new').value.trim();
+    var m = Number(document.getElementById('hl-new-min').value);
+    if (!v || m < 5 || m > 600 || m % 5 !== 0) {
+      A.toast('Enter a workout name and minutes in multiples of 5.');
+      return;
+    }
+
+    var d = A.day(C.iso(C.addDays(C.today(), -woDay)), true);
+    d.wo = (d.wo || []).filter(w => w.k !== 'No exercise');
+    d.wo.push({ k: v, m: m });
+
+    A.save();
+    A.act.closeModal();
+    rerender();
+    A.toast('Exercise logged.');
   };
   A.act.hlMin = function (el) { woMin = Math.max(5, Math.min(600, woMin + +el.getAttribute('data-v'))); document.getElementById('hl-min').textContent = woMin; };
   A.act.hlMinSet = function (el) { woMin = +el.getAttribute('data-v'); document.getElementById('hl-min').textContent = woMin; };
